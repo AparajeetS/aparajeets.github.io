@@ -46,55 +46,12 @@
   const curtain = document.getElementById("iris-curtain");
   const replayBtn = document.getElementById("replay-intro");
 
-  function playEntrance(force) {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("apara_iris_seen") === "1";
-    } catch (_) {}
-
-    if (reduced || !curtain || (seen && !force)) {
-      if (curtain) curtain.classList.add("is-gone");
-      document.body.classList.add("is-ready");
-      return;
-    }
-
-    document.body.classList.remove("is-ready");
-    curtain.classList.remove("is-gone", "is-open");
-
-    // Trigger orb bloom & iris open smoothly without any numbers/countdown
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        curtain.classList.add("is-open");
-        document.body.classList.add("is-ready");
-        try {
-          sessionStorage.setItem("apara_iris_seen", "1");
-        } catch (_) {}
-      }, 260);
-
-      setTimeout(() => {
-        curtain.classList.add("is-gone");
-      }, 1450);
-    });
+  function playEntrance() {
+    if (curtain) curtain.classList.add("is-gone");
+    document.body.classList.add("is-ready");
   }
 
-  if (replayBtn) {
-    replayBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (curtain) {
-        // Reset orb animation cleanly
-        const orb = curtain.querySelector(".iris-orb");
-        if (orb) {
-          orb.style.animation = "none";
-          void orb.offsetWidth;
-          orb.style.animation = "";
-        }
-      }
-      playEntrance(true);
-    });
-  }
-
-  playEntrance(false);
+  playEntrance();
 
   /* ── 3. CURSOR-REACTIVE SOFT SPOTLIGHT ON GLASS CARDS ── */
   document.addEventListener("pointermove", (e) => {
