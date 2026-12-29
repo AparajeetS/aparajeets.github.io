@@ -82,11 +82,11 @@
             <h3>OrganoidLens: Brain Organoid Drug-Screening Workbench</h3>
             <div class="project-sub">Bioimage Segmentation &middot; MEA Neurotoxicity Gate &middot; 1st Place, SOA Interdisciplinary 24-Hr Hackathon (Team Lead) &middot; 2026</div>
           </div>
-          <span class="award-pill">0.944–0.963 Dice</span>
+          <span class="award-pill">0.974 Dice &middot; ResNet34 U-Net</span>
         </div>
         <ul class="project-bullets">
-          <li>Deterministic brightfield organoid morphology pipeline (border-aware Otsu, watershed wall separation, Crofton perimeter) paired with browser <code>&lt;canvas&gt;</code> inspection.</li>
-          <li>Flags silent functional decline when preserved morphology (<code>&le; &plusmn;10%</code> area) coincides with <code>&ge; 30%</code> MEA firing-rate drops; validated at <strong>0.944–0.963 Dice</strong> (<strong>0.894–0.928 IoU</strong>) on multi-lab Day-30 clones.</li>
+          <li>Python/Streamlit + LangGraph screening workbench pairing brightfield organoid segmentation with multielectrode-array (MEA) silent functional-decline flagging (<code>&le; &plusmn;10%</code> area with <code>&ge; 30%</code> firing-rate drop).</li>
+          <li>Fine-tuned a ResNet34 U-Net under organoid-grouped 5-fold splits reaching <strong>0.974</strong> vs. <strong>0.853</strong> Otsu mean Dice (<strong>1.88%</strong> vs. <strong>5.33%</strong> median area error) across <strong>264</strong> held-out test micrographs at <strong>176 ms/image</strong> CPU ONNX inference.</li>
         </ul>
         <div class="link-pills">
           <a href="https://aparajeets.github.io/organoidlens/" target="_blank" rel="noopener" class="pill-link pill-link--accent">Live Workbench ↗</a>
